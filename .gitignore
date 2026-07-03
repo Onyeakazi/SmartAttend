@@ -1,0 +1,40 @@
+# Dependencies
+/vendor/
+
+# Environment / Database config
+includes/db.php
+includes/settings.json
+
+# Student uploads (personal data - do not commit)
+/uploads/students/passport/
+/uploads/students/face/
+
+# AI model weight files (too large for GitHub - see README for download instructions)
+/assets/models/*.shard1
+/assets/models/*.shard2
+/assets/models/tiny_face_detector_model-shard1
+/assets/models/face_landmark_68_model-shard1
+/assets/models/face_recognition_model-shard1
+/assets/models/face_recognition_model-shard2
+
+# Large local JS libraries (optional - can be kept if repo size allows)
+# /assets/js/face-api.js
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# PHP error logs
+*.log
+error_log
+
+# Temporary / scratch files
+test_*.php
+check_*.php

@@ -1,0 +1,289 @@
+/**
+ * SmartAttend - Main Custom Styles
+ * Custom variables, card components, soft shadows, responsive typography, and print-ready styles.
+ */
+
+:root {
+    --primary: #1e3a8a;
+    --primary-hover: #1d4ed8;
+    --primary-light: #eff6ff;
+    --text-color: #334155;
+    --text-heading: #0f172a;
+    --bg-main: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #06b6d4;
+    
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Typography & Layout spacing */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-heading);
+    font-weight: 600;
+}
+
+/* Card Styling - Soft shadows and crisp borders */
+.card-stat {
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Navigation overrides */
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--primary) !important;
+}
+
+.nav-link.active {
+    font-weight: 600;
+    color: var(--primary) !important;
+}
+
+/* Layout container */
+.main-wrapper {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+/* Tables style */
+.table-responsive {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sm);
+}
+
+.table th {
+    background-color: #f1f5f9;
+    color: var(--text-heading);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table td {
+    padding: 12px 16px;
+    vertical-align: middle;
+    font-size: 0.925rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Camera Scanner Container styles */
+.camera-wrapper {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    border: 3px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #000000;
+    box-shadow: var(--shadow-lg);
+}
+
+.camera-stream {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Pulsing overlay outline */
+.scanner-outline {
+    position: absolute;
+    top: 15%;
+    left: 20%;
+    width: 60%;
+    height: 70%;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.4);
+}
+
+/* Live success/fail notification boxes */
+.checkin-toast {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    background-color: rgba(15, 23, 42, 0.95);
+    border: 1px solid var(--border-color);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-md);
+    z-index: 10;
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Circular Gauge style for Student attendance representation */
+.gauge-container {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.gauge-svg {
+    transform: rotate(-90deg);
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: var(--border-color);
+    stroke-width: 10;
+}
+
+.gauge-fill {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dasharray 0.8s ease-in-out;
+}
+
+.gauge-fill.success { stroke: var(--success); }
+.gauge-fill.warning { stroke: var(--warning); }
+.gauge-fill.danger { stroke: var(--danger); }
+
+.gauge-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.gauge-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.gauge-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Custom visual status badges */
+.badge-status {
+    padding: 6px 12px;
+    font-size: 0.775rem;
+    font-weight: 600;
+    border-radius: 12px;
+}
+
+/* Toast stacking position overrides */
+.toast-container-custom {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1090;
+}
+
+/* Login layout customization */
+.login-split {
+    max-width: 480px;
+    margin: 4rem auto;
+}
+
+/* Academic dashboard header look */
+.dashboard-header {
+    background-color: var(--primary);
+    color: #ffffff;
+    padding: 1.75rem 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-md);
+}
+
+.dashboard-header h1 {
+    color: #ffffff;
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+/* Utility details list */
+.detail-item {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.detail-item:last-child {
+    border-bottom: none;
+}
+.detail-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+.detail-value {
+    font-size: 0.95rem;
+    color: var(--text-heading);
+}
+
+/* Print Overrides CSS rules */
+@media print {
+    body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+    .main-wrapper {
+        padding-top: 0 !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    .card, .table-responsive {
+        box-shadow: none !important;
+        border: none !important;
+    }
+    .table td, .table th {
+        padding: 6px 10px !important;
+        font-size: 0.8rem !important;
+    }
+    .navbar, .btn, .breadcrumb {
+        display: none !important;
+    }
+}
